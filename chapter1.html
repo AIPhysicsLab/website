@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: First Steps in Python — Scientific Python & ML</title>
+  <meta name="description" content="Chapter 1 companion page: Installing Python 3, launching JupyterLab, running your first scientific code cells, and understanding Python modules." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <button class="icon-btn mobile-only" id="sidebarToggle" aria-label="Open chapters menu" title="Chapters menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="index.html" class="brand">
+          <div class="brand-mark">SP</div>
+          <div class="brand-text">
+            Scientific Python & ML
+            <span>Chapter 1 Companion</span>
+          </div>
+        </a>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#chapters">All Chapters</a></li>
+        <li><a href="#interactive-lab">Interactive Lab</a></li>
+        <li><a href="#self-check">Self-Check Quiz</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Switch light / dark theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm" data-coming-soon="Downloading chapter01_first_steps.ipynb">
+          Download .ipynb
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="chapter-shell">
+
+    <!-- LEFT Sidebar -->
+    <aside class="chapter-sidebar" id="chapterSidebar" aria-label="Book Chapters">
+      <div class="sidebar-group-title">Part I • Algorithmic Python</div>
+      <ul class="sidebar-nav">
+        <li><a href="chapter1.html" class="active"><span>1. First Steps in Python</span><span>Live</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 2"><span>2. Variables & Precision</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 3"><span>3. Control Flow & Loops</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 4"><span>4. Functions & Structures</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 5"><span>5. NumPy & Vectorization</span></a></li>
+      </ul>
+
+      <div class="sidebar-group-title">Part II • Machine Learning</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 9"><span>9. Intro to Machine Learning</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 10"><span>10. Linear & Poly Regression</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 11"><span>11. Classification Models</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 12"><span>12. Unsupervised Discovery</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 13"><span>13. Neural Networks</span></a></li>
+        <li><a href="#" class="disabled" data-coming-soon="Chapter 14"><span>14. Reinforcement Learning</span></a></li>
+      </ul>
+
+      <div class="sidebar-downloads">
+        <h4>Chapter 1 Files</h4>
+        <div class="download-stack">
+          <button class="btn btn-secondary btn-sm" data-coming-soon="ch01_first_steps.ipynb">Notebook (.ipynb)</button>
+          <button class="btn btn-secondary btn-sm" data-coming-soon="ch01_exercises.py">Starter Script (.py)</button>
+          <a href="index.html#chapters" class="btn btn-secondary btn-sm">← All Chapters</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="chapter-article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Part I: Algorithmic Python</span>
+        <span>/</span>
+        <strong style="color: var(--text-primary);">Chapter 1</strong>
+      </nav>
+
+      <header class="chapter-header">
+        <span class="badge badge-teal">Chapter 01 • Setup & Foundations</span>
+        <h1>First Steps in Python</h1>
+        <p class="chapter-lead">
+          A friendly, practical starting point to set up a clean, reproducible scientific workflow.
+          If you have never opened a terminal or written a line of code before, you are in the exact right place.
+        </p>
+        <div class="chapter-meta-row">
+          <span class="badge badge-muted">Reading Time: ~25 min</span>
+          <span class="badge badge-muted">Prerequisite: None</span>
+          <span class="badge badge-blue">Includes Interactive Sandbox</span>
+        </div>
+      </header>
+
+      <div class="objectives-card">
+        <h3>Chapter 1 Interactive Checklist</h3>
+        <ul class="checklist">
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-check-id="ch1-why" />
+              <span>Understand why Python dominates scientific computing and machine learning.</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-check-id="ch1-python" />
+              <span>Install Python 3 and verify it works from your terminal.</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-check-id="ch1-jupyter" />
+              <span>Install and launch JupyterLab locally in your web browser.</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-check-id="ch1-cells" />
+              <span>Run your first code cells, switch between Edit & Command mode, and import a module.</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-check-id="ch1-quiz" />
+              <span>Pass the 3-question Self-Check Quiz at the bottom of this page.</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <section class="chapter-section" id="sec-why-python">
+        <h2>1.1 Why Python for Science?</h2>
+        <p>
+          Python hits a rare sweet spot for scientific computing, engineering, and machine learning. Rather than forcing you
+          to fight boilerplate syntax, Python reads almost like executable pseudocode—keeping your attention focused on the
+          underlying scientific question, data, or algorithm.
+        </p>
+        <p>
+          Behind the scenes, heavy numerical libraries such as <strong>NumPy</strong>, <strong>SciPy</strong>, and
+          <strong>PyTorch</strong> delegate intense matrix math to compiled C and Fortran kernels. You get the clarity
+          of a high-level scripting language paired with near-native numerical speed.
+        </p>
+
+        <div class="tip-box">
+          <div class="tip-box-title">Our Philosophy: Just-in-Time Learning</div>
+          <p>
+            Instead of memorizing 200 pages of syntax before doing anything meaningful, we introduce every Python feature
+            at the exact moment you need it to analyze data, run an experiment, or build an algorithm.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter-section" id="sec-install">
+        <h2>1.2 Installing Python 3 & JupyterLab</h2>
+        <p>
+          Select your operating system below—every terminal command and tip on this page will automatically adapt to your machine.
+        </p>
+
+        <div class="os-switcher" data-os-group>
+          <div class="os-tabs" role="tablist" aria-label="Choose your operating system">
+            <button class="os-tab active" data-os="windows" role="tab" aria-selected="true">Windows</button>
+            <button class="os-tab" data-os="macos" role="tab" aria-selected="false">macOS</button>
+            <button class="os-tab" data-os="linux" role="tab" aria-selected="false">Linux</button>
+          </div>
+
+          <div class="os-panel active" data-os-panel="windows">
+            <p><strong>Step 1 — Install Python 3 (64-bit):</strong> Download the latest stable Windows x86-64 installer from
+              <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a>.
+              On the first installer screen, be sure to check <strong>“Add python.exe to PATH”</strong> before clicking <em>Install Now</em>.
+            </p>
+            <p><strong>Step 2 — Verify & Install JupyterLab:</strong> Press <code>Win + R</code>, type <code>cmd</code>, press Enter, and run:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>Command Prompt (Windows)</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>python --version
+python -m pip install jupyterlab
+jupyter lab</code></pre>
+            </div>
+            <div class="tip-box warning">
+              <div class="tip-box-title">Avoid the Microsoft Store Version on Windows</div>
+              <p>
+                Install Python from <code>python.org</code> rather than the Microsoft Store. The Store sandbox can restrict
+                virtual environments and command-line tools needed for scientific packages.
+              </p>
+            </div>
+          </div>
+
+          <div class="os-panel" data-os-panel="macos">
+            <p><strong>Step 1 — Install Python 3:</strong> Download the latest universal macOS installer from
+              <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a>
+              (or install via Homebrew with <code>brew install python</code>).
+            </p>
+            <p><strong>Step 2 — Verify & Install JupyterLab:</strong> Press <code>Cmd + Space</code>, open <strong>Terminal</strong>, and run:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>Terminal (macOS)</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>python3 --version
+python3 -m venv ml-env
+source ml-env/bin/activate
+python3 -m pip install jupyterlab
+jupyter lab</code></pre>
+            </div>
+            <div class="tip-box">
+              <div class="tip-box-title">Why create a virtual environment (<code>ml-env</code>)?</div>
+              <p>
+                A virtual environment keeps your book packages isolated from macOS system files and prevents permission or dependency conflicts later.
+              </p>
+            </div>
+          </div>
+
+          <div class="os-panel" data-os-panel="linux">
+            <p><strong>Step 1 — Check Python 3:</strong> Most Linux distributions ship with Python 3 pre-installed. Open your terminal (<code>Ctrl + Alt + T</code>) and verify.</p>
+            <p><strong>Step 2 — Create a Virtual Environment & Install JupyterLab:</strong> Modern Linux distros protect system Python (PEP 668), so use a clean local virtual environment:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>Bash / Terminal (Linux)</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>python3 --version
+python3 -m venv ml-env
+source ml-env/bin/activate
+python3 -m pip install jupyterlab
+jupyter lab</code></pre>
+            </div>
+            <div class="tip-box">
+              <div class="tip-box-title">Command Not Found?</div>
+              <p>
+                If <code>jupyter lab</code> is not on your PATH, launch it directly through Python with <code>python3 -m jupyterlab</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-card zoomable-figure">
+          <!-- REPLACE WITH: images/jupyter/figure1.png 1000x520px -->
+          <img
+            src="https://placehold.co/1000x520/f1f5f9/1e293b?text=Figure+1.1:+How+JupyterLab+Works+Locally%0A%0A%5BWeb+Browser+Interface%5D+%E2%86%94+%5BLocal+Jupyter+Server+localhost:8888%5D+%E2%86%94+%5BPython+3+Kernel%5D%0A%0A(Click+to+Zoom+%E2%80%A2+Replace+with+images/jupyter/figure1.png)"
+            alt="Mental model diagram showing the browser communicating with the local Jupyter server and Python kernel"
+          />
+          <figcaption>
+            <span><strong>Figure 1.1:</strong> JupyterLab runs locally on your computer—your browser is simply the dashboard talking to your local Python engine.</span>
+            <span class="badge badge-muted">Click to zoom</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter-section" id="interactive-lab">
+        <h2>1.3 Your First Interactive Notebook Cells</h2>
+        <p>
+          A Jupyter notebook (<code>.ipynb</code>) is built out of individual blocks called <strong>cells</strong>.
+          You don’t even need to leave this page to get a feel for how code cells execute—try the interactive
+          mini-notebook below! Pick a preset and click <strong>Run Cell</strong> (or press <code>Shift + Enter</code>).
+        </p>
+
+        <div class="interactive-lab">
+          <div class="lab-toolbar">
+            <div class="lab-presets" role="group" aria-label="Choose a code preset">
+              <button class="preset-btn active" data-preset="calc">1. Calculator</button>
+              <button class="preset-btn" data-preset="print">2. print() & f-Strings</button>
+              <button class="preset-btn" data-preset="random">3. Random Sampling</button>
+              <button class="preset-btn" data-preset="physics">4. Free-Fall Example</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="resetKernelBtn" title="Clear In/Out counter">Restart Kernel</button>
+          </div>
+
+          <div class="notebook-body">
+            <div class="nb-cell-row">
+              <div class="nb-prompt" id="cellInCount">In [ ]:</div>
+              <div class="nb-editor" tabindex="0" id="nbEditorBox" title="Focus and press Shift + Enter to run">
+                <pre><code id="notebookCode"></code></pre>
+              </div>
+            </div>
+
+            <div class="nb-controls">
+              <div class="nb-param-row" id="physicsParamRow">
+                <label for="timeSlider">Drop time <code>t</code> = <strong id="timeValue">2.5</strong> s</label>
+                <input type="range" id="timeSlider" min="0.5" max="10" step="0.5" value="2.5" />
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+                <button class="btn btn-primary btn-sm" id="runCellBtn">
+                  ▶ Run Cell (Shift+Enter)
+                </button>
+              </div>
+            </div>
+
+            <div class="nb-output-wrap">
+              <div class="nb-prompt out" id="cellOutCount"></div>
+              <div class="nb-output" id="cellOutputArea">
+                <span style="color: var(--text-muted);">Click “Run Cell” to execute this cell in the simulated Python kernel...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Interactive Explorer: Edit Mode vs. Command Mode</h3>
+        <p>
+          One of the fastest ways to feel at home in JupyterLab is recognizing its two modes. Toggle the switch below
+          to see how the cell border color and keyboard shortcuts change:
+        </p>
+
+        <div class="mode-explorer">
+          <div class="mode-switch-bar">
+            <div class="filter-tabs">
+              <button class="filter-tab active mode-btn" data-mode="edit">Edit Mode (Press Enter)</button>
+              <button class="filter-tab mode-btn" data-mode="command">Command Mode (Press Esc)</button>
+            </div>
+            <span class="badge badge-teal" id="modeStatusBadge">Green Border • Typing Code</span>
+          </div>
+
+          <div class="mode-cell-preview" id="demoCell">
+            <span id="demoCellText">print("Hello, Scientific Python!")|</span>
+          </div>
+
+          <p id="modeDesc" style="font-size: 0.92rem; margin-bottom: 0.85rem;">
+            In <strong>Edit Mode</strong>, a blinking cursor sits inside the cell so your keyboard types Python code normally.
+          </p>
+
+          <div class="mode-shortcuts" id="modeShortcuts"></div>
+        </div>
+
+        <figure class="figure-card zoomable-figure">
+          <!-- REPLACE WITH: images/jupyter/figure2.png 1000x560px -->
+          <img
+            src="https://placehold.co/1000x560/0f172a/94a3b8?text=Figure+1.2:+JupyterLab+Workspace+Overview%0A%0A%5BLeft:+File+Browser%5D+%7C+%5BCenter:+Active+Notebook+Cells+%26+Launcher%5D+%7C+%5BTop:+Menu+%26+Kernel+Status%5D%0A%0A(Click+to+Zoom+%E2%80%A2+Replace+with+images/jupyter/figure2.png)"
+            alt="Screenshot placeholder of the JupyterLab interface showing file browser, launcher, and menu bar"
+          />
+          <figcaption>
+            <span><strong>Figure 1.2:</strong> The main JupyterLab workspace showing the left file browser, top toolbar, and notebook canvas.</span>
+            <span class="badge badge-muted">Click to zoom</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter-section" id="sec-modules">
+        <h2>1.4 Scripts, Modules, and the Scientific Ecosystem</h2>
+        <p>
+          Interactive sessions (like a Python shell) are volatile: once you close the session, every variable you created vanishes.
+          For exploratory analysis, we save our work in Jupyter notebooks (<code>.ipynb</code>). When we build reusable code
+          or production pipelines, we save plain Python files called <strong>scripts</strong> (<code>.py</code>).
+        </p>
+
+        <h3>Importing Reusable Code with Modules</h3>
+        <p>
+          A <strong>module</strong> is simply a Python file full of ready-made functions and constants. For example, randomness
+          is essential in machine learning—from shuffling datasets to initializing neural network weights. Here are the three
+          ways you will import modules throughout this book:
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Python — Three Standard Import Styles</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <pre><code><span class="cm"># 1. Import the full module (safest & clearest namespace)</span>
+<span class="kw">import</span> random
+sample_id = random.<span class="fn">randint</span>(<span class="num">32</span>, <span class="num">200</span>)
+prob = random.<span class="fn">random</span>()
+<span class="fn">print</span>(<span class="str">f"Sample ID: {sample_id} | Random probability: {prob:.4f}"</span>)
+
+<span class="cm"># 2. Import only specific functions directly</span>
+<span class="kw">from</span> math <span class="kw">import</span> sqrt, pi
+<span class="fn">print</span>(<span class="str">f"sqrt(2) = {sqrt(2):.4f}, pi = {pi:.4f}"</span>)
+
+<span class="cm"># 3. Import with a short scientific alias (universal convention)</span>
+<span class="kw">import</span> random <span class="kw">as</span> rnd
+<span class="fn">print</span>(<span class="str">f"Aliased roll: {rnd.randint(1, 6)}"</span>)</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-label">Output</div>
+          <pre>Sample ID: 173 | Random probability: 0.9270
+sqrt(2) = 1.4142, pi = 3.1416
+Aliased roll: 4</pre>
+        </div>
+
+        <h3>Quick Reference: Core Modules You Will Use in This Book</h3>
+        <p>Filter the ecosystem cards below to see how standard Python and third-party scientific libraries fit together:</p>
+
+        <div class="filter-tabs" style="margin-bottom: 0.5rem;" role="tablist" aria-label="Filter Python modules">
+          <button class="filter-tab active mod-filter-btn" data-category="all">All Core</button>
+          <button class="filter-tab mod-filter-btn" data-category="core">Built-in Python</button>
+          <button class="filter-tab mod-filter-btn" data-category="science">Scientific Stack</button>
+          <button class="filter-tab mod-filter-btn" data-category="ml">Machine Learning</button>
+        </div>
+
+        <div class="modules-grid" id="modulesGrid">
+          <div class="module-card" data-category="core">
+            <div class="module-card-head">
+              <code>math</code>
+              <span class="badge badge-muted">Built-in</span>
+            </div>
+            <p>Trigonometry, logarithms, constants like π and <em>e</em>, and precise floating-point helpers.</p>
+          </div>
+          <div class="module-card" data-category="core">
+            <div class="module-card-head">
+              <code>random</code>
+              <span class="badge badge-muted">Built-in</span>
+            </div>
+            <p>Random sampling, shuffling, and seeded experiments for reproducible scientific tests.</p>
+          </div>
+          <div class="module-card" data-category="core">
+            <div class="module-card-head">
+              <code>pathlib</code> & <code>csv</code>
+              <span class="badge badge-muted">Built-in</span>
+            </div>
+            <p>Clean, cross-platform file paths and reading/writing structured tabular data files.</p>
+          </div>
+          <div class="module-card" data-category="science">
+            <div class="module-card-head">
+              <code>numpy</code>
+              <span class="badge badge-teal">Scientific</span>
+            </div>
+            <p>Fast $N$-dimensional arrays, broadcasting, and linear algebra—the backbone of our from-scratch ML code.</p>
+          </div>
+          <div class="module-card" data-category="science">
+            <div class="module-card-head">
+              <code>scipy</code>
+              <span class="badge badge-teal">Scientific</span>
+            </div>
+            <p>Numerical integration, optimization, signal processing, interpolation, and statistics.</p>
+          </div>
+          <div class="module-card" data-category="science">
+            <div class="module-card-head">
+              <code>matplotlib</code>
+              <span class="badge badge-teal">Scientific</span>
+            </div>
+            <p>Publication-quality line plots, scatter plots, histograms, and loss-curve visualizations.</p>
+          </div>
+          <div class="module-card" data-category="ml">
+            <div class="module-card-head">
+              <code>scikit-learn</code>
+              <span class="badge badge-blue">ML</span>
+            </div>
+            <p>Classical ML benchmark library used to validate our own from-scratch Part II algorithms.</p>
+          </div>
+          <div class="module-card" data-category="ml">
+            <div class="module-card-head">
+              <code>pytorch</code>
+              <span class="badge badge-blue">ML</span>
+            </div>
+            <p>GPU-accelerated automatic differentiation and deep neural network architectures.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter-section" id="self-check">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+          <h2 style="margin-bottom: 0; border: none; padding: 0;">1.5 Self-Check Quiz & Practice</h2>
+          <span class="badge badge-blue" id="quizScoreBadge">Score: 0 / 3</span>
+        </div>
+
+        <div class="quiz-stack">
+          <!-- Question 1 -->
+          <div class="quiz-card">
+            <div class="quiz-question">
+              1. You run <code>from random import randint</code>, and then immediately call <code>random()</code>. What happens?
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">It returns a random float between 0 and 1.</button>
+              <button class="quiz-option" data-correct="true">Python raises a <code>NameError</code> because only <code>randint</code> was imported.</button>
+              <button class="quiz-option" data-correct="false">It returns a random integer between 0 and 10.</button>
+            </div>
+            <div class="quiz-feedback">
+              <strong>Explanation:</strong> Importing with <code>from random import randint</code> brings <em>only</em> <code>randint</code> into your namespace. To also use <code>random()</code>, write <code>from random import randint, random</code> or <code>import random</code>.
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-card">
+            <div class="quiz-question">
+              2. You accidentally closed your JupyterLab browser tab after saving your notebook. Did you lose your work?
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Yes, browser tabs permanently delete local Python files when closed.</button>
+              <button class="quiz-option" data-correct="true">No—your <code>.ipynb</code> file is saved locally on your hard drive and can be reopened anytime.</button>
+              <button class="quiz-option" data-correct="false">Only if your internet connection dropped at the same time.</button>
+            </div>
+            <div class="quiz-feedback">
+              <strong>Explanation:</strong> JupyterLab runs locally on your machine, not on the internet. Your saved <code>.ipynb</code> notebooks remain safely stored in your local folder.
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-card">
+            <div class="quiz-question">
+              3. Your notebook behaves strangely after running cells out of order. What is the cleanest fix?
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Uninstall and reinstall Python 3.</button>
+              <button class="quiz-option" data-correct="false">Delete the <code>.ipynb</code> file and start over.</button>
+              <button class="quiz-option" data-correct="true">Click <strong>Kernel → Restart Kernel</strong> and run your cells cleanly from top to bottom.</button>
+            </div>
+            <div class="quiz-feedback">
+              <strong>Explanation:</strong> Restarting the kernel clears leftover variables from memory without touching your saved code, restoring a reproducible top-to-bottom state.
+            </div>
+          </div>
+        </div>
+
+        <h3>Hands-On Mini-Exercise: Your First Calculation with <code>math</code></h3>
+        <p>
+          Open a fresh JupyterLab code cell and write a short program that imports <code>math</code>, sets the radius of
+          a circular sample (such as a Petri dish or filter disk) to <code>radius = 3.5</code> cm, computes its area
+          using $A = \pi r^2$, and prints the result rounded to 2 decimal places with an f-string.
+        </p>
+
+        <details class="exercise-box">
+          <summary>Reveal Suggested Solution</summary>
+          <div class="code-block" style="margin-top: 0.9rem;">
+            <div class="code-header">
+              <span>Python — Circular Sample Area Solution</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code><span class="kw">import</span> math
+
+radius = <span class="num">3.5</span>  <span class="cm"># radius in centimeters</span>
+area = math.pi * (radius ** <span class="num">2</span>)
+
+<span class="fn">print</span>(<span class="str">f"Sample area A = {area:.2f} cm^2"</span>)</code></pre>
+          </div>
+          <div class="output-box" style="margin-bottom: 0;">
+            <div class="output-label">Output</div>
+            <pre>Sample area A = 38.48 cm^2</pre>
+          </div>
+        </details>
+      </section>
+
+      <nav class="chapter-pager" aria-label="Chapter pagination">
+        <a href="index.html" class="pager-card">
+          <span class="pager-label">← Previous</span>
+          <span class="pager-title">Book Home & Directory</span>
+        </a>
+        <a href="#" class="pager-card next" data-coming-soon="Chapter 2: Variables, Data Types & Precision">
+          <span class="pager-label">Next Chapter →</span>
+          <span class="pager-title">Chapter 2: Variables & Precision</span>
+        </a>
+      </nav>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <h4>On This Page</h4>
+      <ul class="page-toc">
+        <li><a href="#sec-why-python" class="toc-link active">1.1 Why Python for Science?</a></li>
+        <li><a href="#sec-install" class="toc-link">1.2 Installing Python & JupyterLab</a></li>
+        <li><a href="#interactive-lab" class="toc-link">1.3 Interactive Notebook Cells</a></li>
+        <li><a href="#sec-modules" class="toc-link">1.4 Scripts & Modules</a></li>
+        <li><a href="#self-check" class="toc-link">1.5 Self-Check Quiz</a></li>
+      </ul>
+
+      <div class="progress-widget">
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600;">
+          <span>Chapter Checklist</span>
+          <span id="checklistProgressText" style="color: var(--teal);">0 / 5</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="checklistProgressFill"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close figure preview">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
